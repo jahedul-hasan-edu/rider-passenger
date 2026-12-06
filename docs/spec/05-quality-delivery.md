@@ -69,7 +69,7 @@ Found by reading the as-built code. None block starting the app; B1–B3 block l
 
 | # | Gap | Evidence | Needed |
 |---|---|---|---|
-| **B1** | Passenger sign-up is off | `supabase/config.toml`: `[auth] enable_signup = false`, `[auth.sms] enable_signup = false`, no Google provider | Enable phone OTP with a Bangladesh SMS gateway (the notifications doc already notes Twilio's limits there), CAPTCHA on OTP request, optional Google provider. New auth users must get role `user` |
+| **B1** | Passenger sign-up is off | `supabase/config.toml`: `[auth] enable_signup = false`, `[auth.sms] enable_signup = false`, no Google provider | Enable phone OTP with a Bangladesh SMS gateway (phone messages already go out on WhatsApp; sign-in codes still need a provider), CAPTCHA on OTP request, optional Google provider. New auth users must get role `user` |
 | **B2** | No Expo push adapter | `src/server/services/notify.ts` supports only `log` and a generic `webhook` relay | Add provider `expo`: send to Expo Push API in batches, read receipts, delete tokens reported `DeviceNotRegistered` |
 | **B3** | No ride pushes to passengers | `private.enqueue_notification` is only called for admins; ride transitions broadcast on Realtime only | Queue the §10.2 messages on trip transitions, in the passenger's language, with `type` + ids as data |
 | B4 | No notification preferences | — | Per-user category opt-outs honoured by the outbox |
